@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISP · Broadband WiFi Combo</title>
+  <!-- Font Awesome 6 (Free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background: #f8fafc;
+      color: #0b1e33;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* header */
+    .header {
+      background: #0b2b44;
+      color: white;
+      padding: 1.5rem 0;
+      border-bottom: 4px solid #f5b042;
+    }
+
+    .header-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+
+    .brand .tagline {
+      font-size: 1rem;
+      opacity: 0.8;
+      font-weight: 300;
+      margin-top: 4px;
+    }
+
+    .contact-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      background: rgba(255,255,255,0.08);
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      backdrop-filter: blur(2px);
+    }
+
+    .contact-header a {
+      color: white;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 400;
+      transition: 0.2s;
+    }
+
+    .contact-header a:hover {
+      color: #f5b042;
+      transform: scale(1.02);
+    }
+
+    /* navigation tabs */
+    .nav-tabs {
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      padding: 0.7rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1e3a5f;
+      padding: 0.4rem 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #f5b042;
+      border-bottom-color: #f5b042;
+    }
+
+    /* sections */
+    .section {
+      background: white;
+      border-radius: 24px;
+      padding: 2.5rem 2.2rem;
+      margin: 2.5rem 0;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.03);
+      border: 1px solid #edf2f7;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #0b2b44;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section h2 i {
+      color: #f5b042;
+      font-size: 1.8rem;
+    }
+
+    .section p, .section li {
+      color: #1e3a5f;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .header-content {
+        flex-direction: column;
+        align-items: start;
+        gap: 1rem;
+      }
+      .contact-header {
+        padding: 0.5rem 1rem;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .nav-links {
+        gap: 1.2rem;
+      }
+    }
+
+    .highlight-box {
+      background: #f1f7fe;
+      padding: 1.5rem;
+      border-radius: 20px;
+      border-left: 5px solid #f5b042;
+    }
+
+    .policy-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .policy-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eef2f6;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .policy-list li:last-child {
+      border-bottom: none;
+    }
+
+    .policy-list i {
+      color: #f5b042;
+      width: 20px;
+    }
+
+    .footer {
+      background: #0b1e33;
+      color: #d1dce9;
+      padding: 2.5rem 0 1.5rem;
+      margin-top: 3rem;
+      border-top: 4px solid #f5b042;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 0.95rem;
+      border-top: 1px solid #2a4058;
+      padding-top: 1.8rem;
+      margin-top: 1.8rem;
+      text-align: center;
+      color: #9bb3cc;
+    }
+
+    .footer a {
+      color: #e8edf3;
+      text-decoration: none;
+      margin: 0 8px;
+      transition: 0.2s;
+    }
+
+    .footer a:hover {
+      color: #f5b042;
+    }
+
+    .badge {
+      background: #f5b042;
+      color: #0b1e33;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      display: inline-block;
+    }
+
+    .contact-card {
+      background: #f9fcff;
+      border-radius: 20px;
+      padding: 1.8rem;
+      border: 1px solid #e2edf7;
+    }
+
+    .contact-card i {
+      width: 28px;
+      color: #f5b042;
+    }
+
+    hr {
+      margin: 1.8rem 0;
+      border: 0;
+      height: 1px;
+      background: linear-gradient(to right, #e2e8f0, transparent);
+    }
+  </style>
+</head>
+<body>
+  <!-- header -->
+  <header class="header">
+    <div class="container header-content">
+      <div class="brand">
+        <h1>Internet Service Provider</h1>
+        <div class="tagline"><i class="fas fa-wifi" style="margin-right: 8px;"></i> Broadband · WiFi Combo Plans</div>
+      </div>
+      <div class="contact-header">
+        <a href="tel:+918014040401"><i class="fas fa-phone-alt"></i> 8014040401</a>
+        <a href="mailto:vishguru87@gmail.com"><i class="fas fa-envelope"></i> vishguru87@gmail.com</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- sticky navigation -->
+  <nav class="nav-tabs">
+    <div class="container">
+      <ul class="nav-links">
+        <li><a href="#about" class="active"><i class="fas fa-info-circle"></i> About</a></li>
+        <li><a href="#privacy"><i class="fas fa-shield-alt"></i> Privacy</a></li>
+        <li><a href="#terms"><i class="fas fa-file-contract"></i> Terms</a></li>
+        <li><a href="#contact"><i class="fas fa-address-card"></i> Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ABOUT section -->
+    <section id="about" class="section">
+      <h2><i class="fas fa-bullhorn"></i> About Us</h2>
+      <div class="grid-2col">
+        <div>
+          <p style="font-size: 1.1rem; margin-bottom: 1rem;"><strong>Internet Service Provider</strong> – your gateway to high-speed connectivity.</p>
+          <p>We are a dedicated broadband and WiFi combo provider, serving homes and businesses with reliable, high-performance internet. Our mission is to keep you connected seamlessly, whether you're working, streaming, or gaming.</p>
+          <p style="margin-top: 1rem;"><i class="fas fa-check-circle" style="color: #f5b042;"></i> <strong>Combo plans</strong> – Internet + WiFi, tailored for every need.</p>
+          <p><i class="fas fa-check-circle" style="color: #f5b042;"></i> 24/7 support &amp; transparent policies.</p>
+        </div>
+        <div class="highlight-box">
+          <h4 style="display: flex; gap: 8px;"><i class="fas fa-store-alt"></i> Visit us</h4>
+          <address style="font-style: normal; margin-top: 8px;">
+            <i class="fas fa-map-pin" style="color: #f5b042;"></i> St No.9, New Janta Nagar,<br>
+            Shimlapuri, Punjab 141003
+          </address>
+          <hr style="margin: 1rem 0;">
+          <p><i class="fas fa-headset"></i> <strong>Call</strong> <a href="tel:+918014040401" style="color: #0b2b44; font-weight: 600;">8014040401</a></p>
+          <p><i class="fas fa-envelope"></i> <strong>Email</strong> <a href="mailto:vishguru87@gmail.com" style="color: #0b2b44;">vishguru87@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY POLICY -->
+    <section id="privacy" class="section">
+      <h2><i class="fas fa-user-secret"></i> Privacy Policy</h2>
+      <p style="margin-bottom: 1.5rem;">At <strong>Internet Service Provider</strong>, we value your privacy. This policy outlines how we collect, use, and protect your personal information.</p>
+      <ul class="policy-list">
+        <li><i class="fas fa-database"></i> <strong>Data collection:</strong> We collect only necessary data (name, address, contact) to provide and improve our broadband services.</li>
+        <li><i class="fas fa-lock"></i> <strong>Data security:</strong> We implement industry-standard encryption and access controls to safeguard your information.</li>
+        <li><i class="fas fa-cookie-bite"></i> <strong>Cookies:</strong> Our website uses minimal cookies for performance and analytics; you may opt out.</li>
+        <li><i class="fas fa-share-alt"></i> <strong>Third-party sharing:</strong> We never sell or rent your data. Sharing is limited to trusted partners who assist in service delivery.</li>
+        <li><i class="fas fa-user-check"></i> <strong>Your rights:</strong> You can request data access, correction, or deletion at any time.</li>
+      </ul>
+      <p style="margin-top: 1rem;"><span class="badge">Updated: 2026</span> For any privacy concerns, <a href="#contact" style="color: #0b2b44; font-weight: 500;">contact us</a>.</p>
+    </section>
+
+    <!-- TERMS & CONDITIONS -->
+    <section id="terms" class="section">
+      <h2><i class="fas fa-gavel"></i> Terms &amp; Conditions</h2>
+      <p style="margin-bottom: 1.5rem;">By subscribing to our broadband and WiFi combo plans, you agree to the following terms:</p>
+      <div class="grid-2col">
+        <div>
+          <ul class="policy-list">
+            <li><i class="fas fa-check-circle"></i> <strong>Service availability:</strong> Subject to network coverage and fair usage policy.</li>
+            <li><i class="fas fa-clock"></i> <strong>Billing:</strong> Monthly subscription fees are due on the 1st of each month.</li>
+            <li><i class="fas fa-sync-alt"></i> <strong>Plan changes:</strong> Upgrades/downgrades are processed within 24 hours.</li>
+            <li><i class="fas fa-ban"></i> <strong>Acceptable use:</strong> Illegal activity, spamming, or network abuse is strictly prohibited.</li>
+          </ul>
+        </div>
+        <div>
+          <ul class="policy-list">
+            <li><i class="fas fa-handshake"></i> <strong>Termination:</strong> Either party may terminate with 15 days' notice.</li>
+            <li><i class="fas fa-tools"></i> <strong>Maintenance:</strong> Scheduled downtime will be communicated in advance.</li>
+            <li><i class="fas fa-credit-card"></i> <strong>Refunds:</strong> Prorated refunds for unused days in case of cancellation.</li>
+            <li><i class="fas fa-legal"></i> <strong>Governing law:</strong> These terms are governed by Indian law.</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top: 1rem;"><span class="badge">Last revised: July 2026</span> Full terms available upon request.</p>
+    </section>
+
+    <!-- CONTACT page -->
+    <section id="contact" class="section">
+      <h2><i class="fas fa-address-book"></i> Contact Us</h2>
+      <p style="margin-bottom: 1.8rem;">We’re here to help. Reach out via phone, email, or visit our office.</p>
+      <div class="grid-2col">
+        <div class="contact-card">
+          <h4><i class="fas fa-phone-alt"></i> Phone</h4>
+          <p style="font-size: 1.3rem; font-weight: 600; margin: 8px 0;"><a href="tel:+918014040401" style="color: #0b2b44; text-decoration: none;">8014040401</a></p>
+          <p style="opacity: 0.8;">Available 9 AM – 9 PM (IST)</p>
+          <hr>
+          <h4><i class="fas fa-envelope"></i> Email</h4>
+          <p style="font-weight: 500;"><a href="mailto:vishguru87@gmail.com" style="color: #0b2b44;">vishguru87@gmail.com</a></p>
+          <hr>
+          <h4><i class="fas fa-map-marker-alt"></i> Address</h4>
+          <address style="font-style: normal; line-height: 1.8;">
+            St No.9, New Janta Nagar,<br>
+            Shimlapuri, Punjab 141003
+          </address>
+        </div>
+        <div class="contact-card" style="background: #f1f7fe;">
+          <h4><i class="fas fa-clock"></i> Business hours</h4>
+          <p><strong>Mon–Sat:</strong> 9:00 AM – 8:00 PM</p>
+          <p><strong>Sunday:</strong> Closed (support via email)</p>
+          <hr>
+          <h4><i class="fas fa-broadcast-tower"></i> Quick support</h4>
+          <p>For technical issues, call <strong>8014040401</strong> or drop a message at <strong>vishguru87@gmail.com</strong></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER with Copyright -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h3 style="color: white; font-weight: 500;"><i class="fas fa-wifi"></i> Internet Service Provider</h3>
+          <p style="margin-top: 8px; opacity: 0.8;">Broadband · WiFi Combo plans for home & business</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 1.5rem;">
+          <a href="#about"><i class="fas fa-info-circle"></i> About</a>
+          <a href="#privacy"><i class="fas fa-shield-alt"></i> Privacy</a>
+          <a href="#terms"><i class="fas fa-file-contract"></i> Terms</a>
+          <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <p><i class="far fa-copyright"></i> <span id="year"></span> Internet Service Provider. All rights reserved.</p>
+        <p style="font-size: 0.85rem; margin-top: 6px; opacity: 0.7;">📍 St No.9, New Janta Nagar, Shimlapuri, Punjab 141003</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- copyright year auto update -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // optional smooth highlight for nav links
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
